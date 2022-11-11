@@ -29,7 +29,7 @@
       console.log(canvas);
 
       ctx.beginPath();
-      ctx.fillStyle = 'rgb(220,220,220)';
+      ctx.fillStyle = 'rgb(245,245,245)';
       ctx.fillRect(0, 0, canvas.width, canvas.height);
 
       socket.emit('msg', JSON.stringify({Dimensions: [canvas.width, canvas.height]}));      
@@ -46,19 +46,46 @@
       }
 
       function send_datum(id, datum) {
-	  console.log(datum + id);
 	  var ControlPacket = {
-	      element_id: 201,
+	      element_id: id,
 	      datum: datum,
 	  }
 	  socket.emit('msg', JSON.stringify({ControlPacket}));      	  
+      }
+
+
+      function clear_html_elements() {
+	  console.log('clear element');
+/*	  var obj = document.getElementsByTagName("button");
+	  for (let item of obj) {
+	      console.log('removing button');
+	      document.body.removeChild(item);
+	  }*/
+	  var children = document.body.children;
+	  for (var i=0; i < children.length; i++) {
+	      console.log("element " + i);
+	      var child = children[i];
+	      if (child.tagName == 'BUTTON') {
+		  console.log('removing button');
+		  document.body.removeChild(child);
+		  i--;
+	      }
+	  }
       }
       
       function update_spec(spec) {
 	  console.log(spec);
 
+	  // clear canvas graphics
+	  ctx.beginPath();
+	  ctx.fillStyle = 'rgb(245,245,245)';
+	  ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+	  // remove old html elements
+	  clear_html_elements();
+	  
+	  // Draw panels
 	  spec.panels.forEach(function (p, i) {
-	      console.log(p);
 	      ctx.beginPath();
 	      ctx.fillStyle = num_to_color(p.color);
 	      ctx.fillRect(p.x, p.y, p.w, p.h);
@@ -83,15 +110,13 @@
 	  });
       }
       
-      /*//const p1 = new Panel(40, 2, 80, 80, 'red');
-      //p1.draw();
 
-      canvas.addEventListener('mousedown', function (e) {
-	  socket.emit('msg', JSON.stringify({Dimensions: [canvas.width, canvas.height]}));
-      });*/
-
+      // Heartbeats
+      setInterval(function() {
+	  socket.emit('msg', "\"Heartbeat\"");	  
+      }, 250);
+      
       socket.on('msg', (msg) => {
-	  console.log("msg: " + msg);
 	  var resp = JSON.parse(msg);
 	  if (resp.Spec) {
 	      update_spec(resp.Spec);
