@@ -20,9 +20,19 @@ io.on('connection', (websock) => {
     rawsock.on('error', function(data) {
 	console.log("cp_sock closed by error");
     });
+
+    var buffer = "";
     rawsock.on('data', function(data) {
 	console.log("cp_sock got " + data.toString());
-	websock.emit('msg', data.toString());
+	buffer += data;
+	const parts = buffer.split('\n');
+	if (parts.length > 1) {
+	    buffer = parts[parts.length - 1];
+	    const messages = parts.slice(0, parts.length - 1);
+	    for (let m of messages) {
+		websock.emit('msg', m.toString());
+	    }
+	}
     });
     
     websock.on('disconnect', () => {

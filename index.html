@@ -55,18 +55,10 @@
 
 
       function clear_html_elements() {
-	  console.log('clear element');
-/*	  var obj = document.getElementsByTagName("button");
-	  for (let item of obj) {
-	      console.log('removing button');
-	      document.body.removeChild(item);
-	  }*/
 	  var children = document.body.children;
 	  for (var i=0; i < children.length; i++) {
-	      console.log("element " + i);
 	      var child = children[i];
 	      if (child.tagName == 'BUTTON') {
-		  console.log('removing button');
 		  document.body.removeChild(child);
 		  i--;
 	      }
@@ -78,7 +70,7 @@
 
 	  // clear canvas graphics
 	  ctx.beginPath();
-	  ctx.fillStyle = 'rgb(245,245,245)';
+	  ctx.fillStyle = 'rgb(250,250,255)';
 	  ctx.fillRect(0, 0, canvas.width, canvas.height);
 
 	  // remove old html elements
@@ -117,6 +109,10 @@
       }, 250);
       
       socket.on('msg', (msg) => {
+	  console.log('<' + msg + '>');
+	  if (msg == 'None') {
+	      return;
+	  }
 	  var resp = JSON.parse(msg);
 	  if (resp.Spec) {
 	      update_spec(resp.Spec);
