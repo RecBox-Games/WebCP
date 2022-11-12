@@ -85,17 +85,21 @@
 	  
 	  spec.buttons.forEach(function (b, i) {
 	      var btn = document.createElement('button');
+	      btn.style.type = 'button';
 	      btn.style.position = 'fixed';
 	      btn.style.left = b.x + 'px';
 	      btn.style.top = b.y + 'px';
 	      btn.style.width = b.w + 'px';
 	      btn.style.height = b.h + 'px';
-	      btn.addEventListener('mousedown', function() {
+	      btn.addEventListener('click', function() {
+		  send_datum(b.id, "Press");
+	      });
+	      /*btn.addEventListener('mousedown', function() {
 		  send_datum(b.id, "Press");
 	      });
 	      btn.addEventListener('mouseup', function() {
 		  send_datum(b.id, "Release");
-	      });
+	      });*/
 	      //btn.data = "dummy_data";
 	      //btn.innerHtml = "inner HTML";
 	      document.body.appendChild(btn);
