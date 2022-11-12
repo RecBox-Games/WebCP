@@ -32,7 +32,7 @@
       ctx.fillStyle = 'rgb(245,245,245)';
       ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-      socket.emit('msg', JSON.stringify({Dimensions: [canvas.width, canvas.height]}));      
+      socket.emit('msg', JSON.stringify({Dimensions: [canvas.width, canvas.height]}));
 
       function num_to_color(num) {
 	  const r = num % 256;
@@ -50,7 +50,7 @@
 	      element_id: id,
 	      datum: datum,
 	  }
-	  socket.emit('msg', JSON.stringify({ControlPacket}));      	  
+	  socket.emit('msg', JSON.stringify({ControlPacket}));
       }
 
 
@@ -119,6 +119,24 @@
 	  }
       });
 
+
+      // prevent scrolling on mobile
+      document.body.addEventListener("touchstart", function (e) {
+	  if (e.target == canvas) {
+	      e.preventDefault();
+	  }
+      }, false);
+      document.body.addEventListener("touchend", function (e) {
+	  if (e.target == canvas) {
+	      e.preventDefault();
+	  }
+      }, false);
+      document.body.addEventListener("touchmove", function (e) {
+	  if (e.target == canvas) {
+	      e.preventDefault();
+	  }
+      }, false);
+      
     </script>
   </body>
 </html>
