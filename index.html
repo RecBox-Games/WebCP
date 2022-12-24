@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+n<html>
   <head>
     <title>RecBox Control Pad</title>
     <style>
@@ -55,8 +55,7 @@
       ctx.fillStyle = 'rgb(245,245,245)';
       ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-      console.log(JSON.stringify({Dimensions: [canvas.width, canvas.height]}));
-      ws.send(JSON.stringify({Dimensions: [canvas.width, canvas.height]}));
+      
       //socket.emit('msg', JSON.stringify({Dimensions: [canvas.width, canvas.height]}));
       
 
@@ -76,7 +75,9 @@
 	      element_id: id,
 	      datum: datum,
 	  }
-	  ws.send(JSON.stringify*{ControlPacket});
+	  let msg = JSON.stringify(ControlPacket);
+	  console.log('sending ' + msg);
+	  ws.send(msg);
 	  //socket.emit('msg', JSON.stringify({ControlPacket}));
       }
 
@@ -151,35 +152,20 @@
 	  touched(e);
       });
 
-      // Heartbeats
-      setInterval(function() {
-	  ws.send("\"Heartbeat\"");
-	  //socket.emit('msg', "\"Heartbeat\"");	  
-      }, 250);
-
-
       ws.addEventListener('message', (event) => {
 	  msg = event.data;
 	  console.log('<' + msg + '>');
 	  if (msg == 'None') {
 	      return;
 	  }
-	  var resp = JSON.parse(msg);
-	  if (resp.Spec) {
-	      update_spec(resp.Spec);
+	  if (msg == 'DimensionsRequest') {
+	      ws.send(JSON.stringify({Dimensions: [canvas.width, canvas.height]}));
+	  } else {
+	      var spec = JSON.parse(msg);
+	      console.log('v');
+	      update_spec(spec);
 	  }
       });
-      
-      /*socket.on('msg', (msg) => {
-	console.log('<' + msg + '>');
-	if (msg == 'None') {
-	return;
-	}
-	var resp = JSON.parse(msg);
-	if (resp.Spec) {
-	update_spec(resp.Spec);
-	}
-	});*/
   }
   </script>
 </body>
