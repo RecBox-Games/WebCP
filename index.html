@@ -55,7 +55,9 @@
       ctx.fillStyle = 'rgb(245,245,245)';
       ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-      
+      byte_array = new Uint8Array(1);
+      byte_array[0] = subid;
+      ws.send(byte_array.buffer);
       //socket.emit('msg', JSON.stringify({Dimensions: [canvas.width, canvas.height]}));
       
 
