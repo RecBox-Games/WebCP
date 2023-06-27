@@ -4,7 +4,8 @@ const path = require('path');
 const app = express();
 
 
-app.use(express.static('/home/requin/controller'));
+const controllerPath = path.join(__dirname, 'controller');
+app.use(express.static(controllerPath));
 
 // endpoints
 app.get('/:endpointName', (req, res) => {
