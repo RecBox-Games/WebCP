@@ -10,12 +10,12 @@ app.use(express.static(controllerPath));
 // endpoints
 app.get('/:endpointName', (req, res) => {
     const endpointName = req.params.endpointName;
-    res.sendFile('/home/requin/controller/' + endpointName);
+    res.sendFile(path.join(controllerPath, endpointName));
 });
 
 app.get('/', (req, res) => {
     const endpointName = req.params.endpointName;
-    res.sendFile('/home/requin/controller/index.html');
+    res.sendFile(path.join(controllerPath, 'index.html'));
 });
 
 // server
